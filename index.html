@@ -385,6 +385,29 @@ const CATEGORIES = [
       { id:"hyundai_5w30", group:"oil", icon:"oil", hit:true, price:5350, t:"Синтетика 4 л · 05100-00441",
         name:"Hyundai/Kia Turbo SYN 5W-30 (4л)",
         desc:"Оригинальное масло MOBIS для Solaris, Rio, Creta, Ceed, Elantra. Проверенный склад, поставка 1–3 дня." },
+      { id:"soil_red_5w30", group:"oil", icon:"oil", price:3550, lead:"1–3", t:"Синтетика 4 л · API SP · E108296",
+        name:"S-Oil 7 RED #9 SP 5W-30 (4л)",
+        desc:"Корейская 100% синтетика со свежим допуском API SP для Hyundai, Kia, Toyota, Mazda, Nissan. Склад в Ростове, быстрая поставка 1–3 дня." },
+      { id:"soil_gold_c3", group:"oil", icon:"oil", price:4300, lead:"5–7", t:"Синтетика 4 л · ACEA C3 · E107763",
+        name:"S-Oil 7 GOLD #9 C3 5W-30 (4л)",
+        desc:"Малозольная синтетика ACEA C3 для дизельных и современных бензиновых моторов с сажевым фильтром (DPF). Поставка 5–7 дней." },
+      { id:"lm_molygen_5w40", group:"oil", icon:"oil", lead:"1–3", t:"4 л / 5 л · VAG 502/505",
+        name:"Liqui Moly Molygen 5W-40",
+        desc:"Фирменное немецкое зелёное масло с антифрикционным пакетом и допуском VW 502 00 / 505 00 для бензиновых и дизельных VAG без DPF. Дистрибьюторский склад.",
+        variants:[
+          { id:"lm_molygen_4", label:"4 л", price:6200, lead:"1–3", t:"НС-синтетика 4 л · VW 502/505 · 8578" },
+          { id:"lm_molygen_5", label:"5 л", price:7400, lead:"1–3", t:"НС-синтетика 5 л · VW 502/505 · 8536" }
+        ] },
+      { id:"lm_toptec4200", group:"oil", icon:"oil", lead:"3–4", t:"4 л / 5 л · VAG 504/507",
+        name:"Liqui Moly Top Tec 4200 5W-30",
+        desc:"Немецкое масло со строгим допуском VW 504 00 / 507 00 (ACEA C3) для современных моторов VW, Skoda, Audi (TSI, TFSI, TDI с DPF). Дистрибьюторский склад.",
+        variants:[
+          { id:"lm_toptec4200_4", label:"4 л", price:7050, lead:"3–4", t:"Синтетика 4 л · VW 504/507 · 3715" },
+          { id:"lm_toptec4200_5", label:"5 л", price:7550, lead:"3–4", t:"Синтетика 5 л · VW 504/507 · 8973" }
+        ] },
+      { id:"lm_leichtlauf_5w40", group:"oil", icon:"oil", price:7150, lead:"1–3", t:"Синтетика 5 л · VAG 502/505 · 2328",
+        name:"Liqui Moly Leichtlauf High Tech 5W-40 (5л)",
+        desc:"Немецкая синтетика VW 502 00 / 505 00 (A3/B4) для VW, Skoda, Audi (1.6 MPI, 1.4/1.8 TSI без DPF). Выгодная 5-литровая канистра, дистрибьюторский склад." },
       { id:"zic_x9", group:"oil", icon:"oil", price:4650, t:"Синтетика 4 л · 162613",
         name:"ZIC X9 5W-40 A3/B4 (4л)",
         desc:"Универсальная синтетика для VW, Skoda, Renault, Lada и европейских моторов. Поставка 1–3 дня." },
@@ -408,6 +431,8 @@ const CATEGORIES = [
         desc:"Масляный фильтр для VW Polo, Skoda Rapid, Octavia (1.6 CWVA). Поставка 1–3 дня." },
     ],
     bundles:[
+      { ids:["soil_red_5w30","flt_mobis"], title:"ТО Hyundai / Kia (S-Oil)", desc:"S-Oil 7 RED #9 SP 5W-30 + фильтр MOBIS", price:4050, oldPrice:4140, discount:90 },
+      { ids:["lm_molygen_4","flt_mann_vag"], title:"ТО VAG 1.6 (Liqui Moly)", desc:"Liqui Moly Molygen 5W-40 (4л) + фильтр MANN W 712/95", price:7000, oldPrice:7090, discount:90 },
       { ids:["hyundai_5w30","flt_mobis"], title:"ТО Solaris / Rio (Оригинал)", desc:"Hyundai Turbo SYN 5W-30 + фильтр MOBIS", price:5850, oldPrice:5940, discount:90 },
       { ids:["zic_x9","flt_mann_vag"], title:"ТО Polo / Rapid 1.6 (ZIC)", desc:"ZIC X9 5W-40 + фильтр MANN W 712/95", price:5450, oldPrice:5540, discount:90 },
       { ids:["lukoil_5w40","flt_mann_vag"], title:"ТО Polo / Rapid 1.6 (LUKOIL)", desc:"LUKOIL Armortech 5W-40 + фильтр MANN W 712/95", price:4950, oldPrice:5040, discount:90 },
@@ -457,7 +482,23 @@ const VISIBLE_CATEGORIES = CATEGORIES.filter(c => !c.hidden);
 const ITEM_INDEX = {};
 CATEGORIES.forEach(c => c.items.forEach(it => {
   if(c.id === "chem" && !it.b) it.b = "Shine Systems";
-  ITEM_INDEX[it.id] = { ...it, color:c.color, lead:it.lead || c.lead || "1–3" };
+  const baseLead = it.lead || c.lead || "1–3";
+  ITEM_INDEX[it.id] = { ...it, color:c.color, lead:baseLead };
+  if(it.variants){
+    it.variants.forEach(v => {
+      ITEM_INDEX[v.id] = {
+        ...it,
+        id:v.id,
+        parentId:it.id,
+        name:`${it.name} (${v.label})`,
+        price:v.price,
+        t:v.t || it.t,
+        lead:v.lead || baseLead,
+        color:c.color,
+        variants:undefined
+      };
+    });
+  }
 }));
 const CHEM_BRANDS = ["Shine Systems", "Foam Heroes", "LERATON"];
 const CHEM_GROUPS = [["wash","Мойка кузова"],["clean","Очистители кузова"],["wheels","Колёса и резина"],["protect","Защита и блеск"],["interior","Салон и стёкла"]];
@@ -507,6 +548,7 @@ const state = {
   cat:VISIBLE_CATEGORIES[0].id,
   selected:new Set(),
   sheet:null,
+  sheetVar:null,
   vin:"", part:"", vinHelp:false
 };
 
@@ -580,9 +622,9 @@ function catalogHTML(){
     const filterCards = filters.map(raw => tileHTML(ITEM_INDEX[raw.id], ++no)).join("");
     const bundleCards = (cat.bundles || []).map((bd, k) => bundleHTML(bd, `oils:${k}`)).join("");
     return hero + ticker + promo + `<div class="chips">${chips}</div>` +
-      `<div class="section"><b>Моторные масла</b><span>${oils.length} позиций · 1–3 дня</span></div>` +
+      `<div class="section"><b>Моторные масла</b><span>${oils.length} ${plural(oils.length,"позиция","позиции","позиций")} · под заказ</span></div>` +
       `<div class="grid">${oilCards}</div>` +
-      `<div class="section"><b>Масляные фильтры</b><span>${filters.length} позиции · 1–3 дня</span></div>` +
+      `<div class="section"><b>Масляные фильтры</b><span>${filters.length} ${plural(filters.length,"позиция","позиции","позиций")} · 1–3 дня</span></div>` +
       `<div class="grid">${filterCards}</div>` +
       `<div class="section"><b>Комплекты ТО</b><span>скидка 90 ₽ за пару</span></div>` +
       `<div class="grid">${bundleCards}</div>`;
@@ -626,12 +668,18 @@ function featHTML(it){
   </div>`;
 }
 function tileHTML(it, no){
-  const on = state.selected.has(it.id);
-  const stText = it.price ? fmtRub(it.price) : (on ? "В заявке" : "Под заказ");
+  const hasVars = !!(it.variants && it.variants.length);
+  const selVars = hasVars ? it.variants.filter(v => state.selected.has(v.id)) : [];
+  const on = hasVars ? selVars.length > 0 : state.selected.has(it.id);
+  const minP = hasVars ? Math.min(...it.variants.map(v => v.price)) : it.price;
+  const stText = hasVars
+    ? (selVars.length === 1 ? fmtRub(selVars[0].price) : `от ${fmtRub(minP)}`)
+    : (it.price ? fmtRub(it.price) : (on ? "В заявке" : "Под заказ"));
+  const btnAttr = hasVars ? `data-open="${it.id}"` : `data-toggle="${it.id}"`;
   return `<div class="tile${on?" on":""}" data-open="${it.id}">
     ${PHOTOS[it.id] ? "" : `<svg class="wm" viewBox="0 0 24 24">${ICONS[it.icon]}</svg>`}
     <div class="no">№${String(no).padStart(2,"0")}</div>
-    <button class="add" data-toggle="${it.id}" aria-label="В заявку"><svg viewBox="0 0 24 24">${on?'<path d="m5 12 5 5 9-10"/>':'<path d="M12 5v14M5 12h14"/>'}</svg></button>
+    <button class="add" ${btnAttr} aria-label="В заявку"><svg viewBox="0 0 24 24">${on?'<path d="m5 12 5 5 9-10"/>':'<path d="M12 5v14M5 12h14"/>'}</svg></button>
     ${PHOTOS[it.id] ? `<div class="ph"><img src="${PHOTOS[it.id]}" alt=""></div>` : ""}
     <div class="name">${it.name}</div>
     ${it.t ? `<div class="ty">${it.t}</div>` : ""}
@@ -847,7 +895,7 @@ function sendTireReq(){
 function infoHTML(){
   const block = (t, p) => `<div class="info"><h3>${t}</h3><p>${p}</p></div>`;
   return `<h2>Информация</h2>` +
-    block("Как это работает", "Выбираете масла, фильтры или комплект ТО и отправляете заявку. Мы подтверждаем наличие на складе и актуальную цену, после вашего согласия оформляем заказ. Поставка в Луганск — 1–3 дня.") +
+    block("Как это работает", "Выбираете масла, фильтры или комплект ТО и отправляете заявку. Мы подтверждаем наличие на складе и актуальную цену, после вашего согласия оформляем заказ. Поставка в Луганск — от 1 дня.") +
     block("Поиск по VIN", "Нужна конкретная запчасть? Нажмите «⚙️ Поиск по VIN» в меню бота или на главном экране — подберём бесплатно с проверенных складов.") +
     block("Оплата", "Наличные при получении или предоплата 50% переводом.") +
     block("Получение в Луганске", "Самовывоз в Луганске — бесплатно. При необходимости отправим заказ на такси или курьером по тарифу за счёт клиента.") +
@@ -857,14 +905,30 @@ function infoHTML(){
 
 /* ---------- sheet ---------- */
 function itemSheet(id){
-  const it = ITEM_INDEX[id], on = state.selected.has(id);
-  const pic = PHOTOS[id] ? `<div class="sph"><img src="${PHOTOS[id]}" alt=""></div>` : icon(it,"big");
+  const it = ITEM_INDEX[id];
+  const hasVars = !!(it.variants && it.variants.length);
+  let active = it;
+  if(hasVars){
+    if(!state.sheetVar || !it.variants.some(v => v.id === state.sheetVar)){
+      const picked = it.variants.find(v => state.selected.has(v.id)) || it.variants[0];
+      state.sheetVar = picked.id;
+    }
+    active = ITEM_INDEX[state.sheetVar];
+  }
+  const targetId = active.id, on = state.selected.has(targetId);
+  const activeVar = hasVars ? it.variants.find(v => v.id === targetId) : null;
+  const pic = PHOTOS[it.id] ? `<div class="sph"><img src="${PHOTOS[it.id]}" alt=""></div>` : icon(it,"big");
+  const varPicker = hasVars ? `<div class="seg" style="margin:12px 0 4px">${it.variants.map(v => {
+    const vOn = state.selected.has(v.id);
+    return `<button class="${v.id === targetId ? "on" : ""}" data-pickvar="${v.id}">${v.label} · ${fmtRub(v.price)}${vOn ? " ✓" : ""}</button>`;
+  }).join("")}</div>` : "";
   return `<div class="grab"></div>${pic}<h4>${it.name}</h4>
-    ${it.t ? `<div class="fnote" style="margin-top:-4px">${it.t}</div>` : ""}
-    ${it.price ? `<div class="sprice">${fmtRub(it.price)}</div>` : ""}
+    ${active.t ? `<div class="fnote" style="margin-top:-4px">${active.t}</div>` : ""}
+    ${varPicker}
+    ${active.price ? `<div class="sprice">${fmtRub(active.price)}</div>` : ""}
     <p>${it.desc}</p>
-    <span class="tag">Под заказ · ${it.lead || "1–3"} дня · самовывоз в Луганске</span>
-    <button class="primary" data-sheet-toggle="${id}">${on?"Убрать из заявки":"Добавить в заявку"}</button>`;
+    <span class="tag">Под заказ · ${active.lead || "1–3"} дн. · самовывоз в Луганске</span>
+    <button class="primary" data-sheet-toggle="${targetId}">${on ? "Убрать из заявки" : `Добавить${activeVar ? " (" + activeVar.label + ")" : ""} в заявку`}</button>`;
 }
 function cartSheet(){
   const cart = calcCart();
@@ -885,6 +949,7 @@ function cartSheet(){
 }
 function openSheet(kind, id){
   state.sheet = { kind, id };
+  state.sheetVar = null;
   document.getElementById("sheet").innerHTML = kind === "cart" ? cartSheet() : itemSheet(id);
   document.getElementById("sheet").scrollTop = 0;
   document.getElementById("sheet").classList.add("show");
@@ -892,6 +957,7 @@ function openSheet(kind, id){
 }
 function closeSheet(){
   state.sheet = null;
+  state.sheetVar = null;
   document.getElementById("sheet").classList.remove("show");
   document.getElementById("shade").classList.remove("show");
 }
@@ -948,6 +1014,13 @@ function sendRequest(){
 
 document.addEventListener("click", e => {
   const t = e.target;
+  const pv = t.closest("[data-pickvar]");
+  if(pv && state.sheet && state.sheet.kind === "item"){
+    state.sheetVar = pv.dataset.pickvar;
+    haptic();
+    document.getElementById("sheet").innerHTML = itemSheet(state.sheet.id);
+    return;
+  }
   const tog = t.closest("[data-toggle]");
   if(tog){ e.stopPropagation(); toggle(tog.dataset.toggle); return; }
   const st = t.closest("[data-sheet-toggle]");
