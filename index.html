@@ -364,6 +364,8 @@ function heroArt(){
 const ICONS = {
   oil:   '<path d="M7 7h8l3 4v9a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><path d="M9 7V4h4v3"/><path d="M12.5 11.5s2.5 2.6 2.5 4.3a2.5 2.5 0 0 1-5 0c0-1.7 2.5-4.3 2.5-4.3Z"/>',
   filter:'<rect x="6" y="5" width="12" height="15" rx="2"/><path d="M8 5V3h8v2"/><path d="M6 10h12M6 15h12M10 10v5M14 10v5"/>',
+  air:   '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M11 6v12M15 6v12M19 6v12"/>',
+  cabin: '<path d="M3 8h12a2 2 0 1 0-2-2"/><path d="M3 12h16a2 2 0 1 1-2 2"/><path d="M3 16h9a2 2 0 1 1-2 2"/>',
   plug:  '<path d="M9 2v6M15 2v6M6 8h12l-1 6a5 5 0 0 1-10 0L6 8Z"/><path d="M12 18v4"/>',
   scan:  '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h.01M11 10h6M7 14h10"/>',
   spray: '<path d="M8 3h4l1 3H7l1-3Z"/><path d="M9 6v3H7a2 2 0 0 0-2 2v9h8v-9a2 2 0 0 0-2-2h-2"/><path d="M16 8h3M16 11h4M16 14h3"/>',
@@ -429,6 +431,65 @@ const CATEGORIES = [
       { id:"flt_mann_vag", group:"filter", icon:"filter", price:890, t:"MANN-FILTER · VAG 1.6",
         name:"Фильтр MANN W 712/95 (VAG)",
         desc:"Масляный фильтр для VW Polo, Skoda Rapid, Octavia (1.6 CWVA). Поставка 1–3 дня." },
+      { id:"air_solaris1", group:"air", icon:"air", lead:"1–3", t:"Аналог BIG / Оригинал MOBIS",
+        name:"Воздушный Solaris I / Rio III",
+        desc:"Воздушный фильтр двигателя для Hyundai Solaris I и Kia Rio III (2011–2017). На выбор российский BIG FILTER GB-943 или оригинал MOBIS 28113-1R100. Склад в Ростове, доставка в Луганск 1–3 дня (вт–сб).",
+        variants:[
+          { id:"air_solaris1_big", label:"BIG FILTER", price:690, lead:"1–3", t:"BIG FILTER · GB-943" },
+          { id:"air_solaris1_oem", label:"Оригинал", price:950, lead:"1–3", t:"MOBIS · 28113-1R100" }
+        ] },
+      { id:"air_solaris2", group:"air", icon:"air", lead:"1–3", t:"Аналог BIG / Оригинал MOBIS",
+        name:"Воздушный Solaris II / Rio IV",
+        desc:"Воздушный фильтр двигателя для Hyundai Solaris II и Kia Rio IV / X-Line (с 2017 г.). На выбор BIG FILTER GB-95091PR или оригинал MOBIS 28113-H8100. Склад в Ростове, доставка в Луганск 1–3 дня (вт–сб).",
+        variants:[
+          { id:"air_solaris2_big", label:"BIG FILTER", price:790, lead:"1–3", t:"BIG FILTER · GB-95091PR" },
+          { id:"air_solaris2_oem", label:"Оригинал", price:1090, lead:"1–3", t:"MOBIS · 28113-H8100" }
+        ] },
+      { id:"air_vag_16", group:"air", icon:"air", lead:"4–6", t:"Filtron / Оригинал VAG · 1.6 CWVA",
+        name:"Воздушный Polo / Rapid / Octavia 1.6",
+        desc:"Воздушный фильтр двигателя для VW Polo, Skoda Rapid и Octavia с мотором 1.6 CWVA. На выбор проверенный Filtron AP 062/1 или оригинал VAG 04E 129 620. Дистрибьюторский склад в Москве, доставка в Луганск 4–6 дней (вт–сб).",
+        variants:[
+          { id:"air_vag_filtron", label:"Filtron", price:950, lead:"4–6", t:"Filtron · AP 062/1" },
+          { id:"air_vag_oem", label:"Оригинал VAG", price:1150, lead:"4–6", t:"VAG · 04E 129 620" }
+        ] },
+      { id:"air_granta", group:"air", icon:"air", price:350, lead:"4–6", t:"BIG FILTER · GB-959",
+        name:"Воздушный Lada Granta / Kalina / Priora",
+        desc:"Воздушный фильтр двигателя BIG FILTER GB-959 для Lada Granta, Kalina, Priora и ВАЗ 2110–2114. Проверенный склад в Москве, доставка в Луганск 4–6 дней (привозы вт–сб)." },
+      { id:"cab_solaris1", group:"cabin", icon:"cabin", lead:"1–6", t:"Обычный / Угольный · BIG FILTER",
+        name:"Салонный Solaris I / Rio III",
+        desc:"Фильтр салона для Hyundai Solaris I и Kia Rio III (2011–2017). Доставка в Луганск (вт–сб): обычный GB-9971 со склада Ростова — 1–3 дня, угольный GB-9971/C из Москвы — 4–6 дней.",
+        variants:[
+          { id:"cab_solaris1_std", label:"Обычный", price:520, lead:"1–3", t:"BIG FILTER · GB-9971" },
+          { id:"cab_solaris1_carb", label:"Угольный", price:750, lead:"4–6", t:"BIG FILTER · GB-9971/C" }
+        ] },
+      { id:"cab_solaris2", group:"cabin", icon:"cabin", lead:"1–3", t:"Обычный Filtron / Угольный BIG",
+        name:"Салонный Solaris II / Rio IV / Creta",
+        desc:"Фильтр салона для Hyundai Solaris II, Creta и Kia Rio IV (с 2017 г.). На выбор обычный Filtron K 1409 или угольный BIG FILTER GB-98028/C. Склад в Ростове, доставка в Луганск 1–3 дня (вт–сб).",
+        variants:[
+          { id:"cab_solaris2_std", label:"Обычный", price:750, lead:"1–3", t:"Filtron · K 1409" },
+          { id:"cab_solaris2_carb", label:"Угольный", price:890, lead:"1–3", t:"BIG FILTER · GB-98028/C" }
+        ] },
+      { id:"cab_vag", group:"cabin", icon:"cabin", lead:"1–3", t:"Обычный / Угольный · BIG FILTER",
+        name:"Салонный VW Polo / Skoda Rapid",
+        desc:"Фильтр салона для VW Polo (Sedan / Liftback) и Skoda Rapid. На выбор обычный GB-9973 или угольный GB-9973/C (для Octavia A7 — подбор по VIN). Склад в Ростове, доставка в Луганск 1–3 дня (вт–сб).",
+        variants:[
+          { id:"cab_vag_std", label:"Обычный", price:690, lead:"1–3", t:"BIG FILTER · GB-9973" },
+          { id:"cab_vag_carb", label:"Угольный", price:890, lead:"1–3", t:"BIG FILTER · GB-9973/C" }
+        ] },
+      { id:"cab_granta", group:"cabin", icon:"cabin", lead:"1–3", t:"Обычный / Угольный · BIG FILTER",
+        name:"Салонный Lada Granta / Kalina / Niva",
+        desc:"Фильтр салона для Lada Granta, Granta FL, Kalina и Niva Travel. На выбор обычный GB-9831 или угольный GB-9831/C. Склад в Ростове, доставка в Луганск 1–3 дня (вт–сб).",
+        variants:[
+          { id:"cab_granta_std", label:"Обычный", price:590, lead:"1–3", t:"BIG FILTER · GB-9831" },
+          { id:"cab_granta_carb", label:"Угольный", price:790, lead:"1–3", t:"BIG FILTER · GB-9831/C" }
+        ] },
+      { id:"cab_vesta", group:"cabin", icon:"cabin", lead:"4–6", t:"Обычный / Угольный · Filtron",
+        name:"Салонный Lada Vesta / XRAY / Logan II",
+        desc:"Фильтр салона для Lada Vesta, XRAY, Renault Logan II и Sandero II. На выбор обычный Filtron K 1321 или угольный Filtron K 1321A. Дистрибьюторский склад в Москве, доставка в Луганск 4–6 дней (вт–сб).",
+        variants:[
+          { id:"cab_vesta_std", label:"Обычный", price:620, lead:"4–6", t:"Filtron · K 1321" },
+          { id:"cab_vesta_carb", label:"Угольный", price:850, lead:"4–6", t:"Filtron · K 1321A" }
+        ] },
     ],
     bundles:[
       { ids:["soil_red_5w30","flt_mobis"], title:"ТО Hyundai / Kia (S-Oil)", desc:"S-Oil 7 RED #9 SP 5W-30 + фильтр MOBIS", price:4050, oldPrice:4140, discount:90 },
@@ -613,6 +674,8 @@ function catalogHTML(){
   if(cat.id === "oils"){
     const oils = cat.items.filter(it => it.group === "oil");
     const filters = cat.items.filter(it => it.group === "filter");
+    const airFilters = cat.items.filter(it => it.group === "air");
+    const cabinFilters = cat.items.filter(it => it.group === "cabin");
     const orderedOils = [...oils].sort((a,b) => (b.hit?1:0) - (a.hit?1:0));
     let oilCards = "", featDone = false, no = 0;
     orderedOils.forEach(raw => {
@@ -620,13 +683,25 @@ function catalogHTML(){
       else oilCards += tileHTML(ITEM_INDEX[raw.id], ++no);
     });
     const filterCards = filters.map(raw => tileHTML(ITEM_INDEX[raw.id], ++no)).join("");
+    const airCards = airFilters.map(raw => tileHTML(ITEM_INDEX[raw.id], ++no)).join("");
+    const cabinCards = cabinFilters.map(raw => tileHTML(ITEM_INDEX[raw.id], ++no)).join("");
     const bundleCards = (cat.bundles || []).map((bd, k) => bundleHTML(bd, `oils:${k}`)).join("");
-    return hero + ticker + promo + `<div class="chips">${chips}</div>` +
-      `<div class="section"><b>Моторные масла</b><span>${oils.length} ${plural(oils.length,"позиция","позиции","позиций")} · под заказ</span></div>` +
+    const jumps = `<div class="rims" style="margin:-2px -14px 4px">` +
+      `<button data-jump="sec-oils">Масла</button>` +
+      `<button data-jump="sec-oilflt">Масляные</button>` +
+      `<button data-jump="sec-air">Воздушные</button>` +
+      `<button data-jump="sec-cabin">Салонные</button>` +
+      `<button data-jump="sec-bundles">Комплекты ТО</button></div>`;
+    return hero + ticker + promo + `<div class="chips">${chips}</div>` + jumps +
+      `<div class="section" id="sec-oils"><b>Моторные масла</b><span>${oils.length} ${plural(oils.length,"позиция","позиции","позиций")} · под заказ</span></div>` +
       `<div class="grid">${oilCards}</div>` +
-      `<div class="section"><b>Масляные фильтры</b><span>${filters.length} ${plural(filters.length,"позиция","позиции","позиций")} · 1–3 дня</span></div>` +
+      `<div class="section" id="sec-oilflt"><b>Масляные фильтры</b><span>${filters.length} ${plural(filters.length,"позиция","позиции","позиций")} · 1–3 дня</span></div>` +
       `<div class="grid">${filterCards}</div>` +
-      `<div class="section"><b>Комплекты ТО</b><span>скидка 90 ₽ за пару</span></div>` +
+      `<div class="section" id="sec-air"><b>Воздушные фильтры</b><span>${airFilters.length} ${plural(airFilters.length,"позиция","позиции","позиций")} · вт–сб</span></div>` +
+      `<div class="grid">${airCards}</div>` +
+      `<div class="section" id="sec-cabin"><b>Салонные фильтры</b><span>${cabinFilters.length} ${plural(cabinFilters.length,"позиция","позиции","позиций")} · обычный / угольный</span></div>` +
+      `<div class="grid">${cabinCards}</div>` +
+      `<div class="section" id="sec-bundles"><b>Комплекты ТО</b><span>скидка 90 ₽ за пару</span></div>` +
       `<div class="grid">${bundleCards}</div>`;
   }
   if(cat.tires){
